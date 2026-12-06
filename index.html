@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#102b46" />
+    <meta name="description" content="Consulta sencilla del estado de la batería de tu autocaravana." />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Batería Camper</title>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand-mark" aria-hidden="true">⚡</div>
+        <div>
+          <p class="eyebrow">CONTROL DE BATERÍA</p>
+          <h1>Batería Camper</h1>
+        </div>
+        <span id="connection" class="status-pill status-idle">Sin configurar</span>
+      </header>
+
+      <section id="welcome" class="welcome card">
+        <h2>Configura tu batería</h2>
+        <p>Introduce tu usuario y tu clave de Adafruit IO para ver tus propias lecturas.</p>
+      </section>
+
+      <section class="readings" aria-label="Datos de la batería">
+        <article class="card soc-card">
+          <div class="card-title"><span class="icon">▰</span><h2>Carga de batería</h2></div>
+          <div class="soc-line"><strong id="soc">—</strong><span>%</span></div>
+          <div class="progress-track" role="progressbar" aria-label="Porcentaje de batería" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="soc-bar" class="progress-fill"></div>
+          </div>
+          <p id="soc-time" class="reading-time">Esperando datos</p>
+        </article>
+
+        <article class="card current-card">
+          <div class="card-title"><span class="icon">↕</span><h2>Consumo / carga</h2></div>
+          <div class="number-line"><strong id="current">—</strong><span>A</span></div>
+          <p id="current-mode" class="mode-label">Esperando datos</p>
+          <p id="current-time" class="reading-time">—</p>
+        </article>
+
+        <article class="card voltage-card">
+          <div class="card-title"><span class="icon">▱</span><h2>Tensión batería</h2></div>
+          <div class="number-line"><strong id="voltage">—</strong><span>V</span></div>
+          <p id="voltage-time" class="reading-time">Esperando datos</p>
+        </article>
+      </section>
+
+      <section class="card footer-card">
+        <p id="updated">Los datos se actualizarán al conectar.</p>
+        <button id="refresh" class="secondary-button" type="button" disabled>Actualizar ahora</button>
+      </section>
+
+      <details class="settings card" open>
+        <summary>Configuración de esta app</summary>
+        <form id="settings-form" autocomplete="off">
+          <label>Usuario de Adafruit IO
+            <input id="username" name="username" autocomplete="username" placeholder="Tu usuario de Adafruit IO" required />
+          </label>
+          <label>Clave AIO (no es la contraseña de acceso)
+            <input id="aio-key" name="aio-key" type="password" autocomplete="off" placeholder="Pega aquí tu AIO Key" required />
+          </label>
+          <div class="feed-grid">
+            <label>Feed de amperios<input id="feed-current" value="amperios" required /></label>
+            <label>Feed de porcentaje<input id="feed-soc" value="porcentaje" required /></label>
+            <label>Feed de voltaje<input id="feed-voltage" value="voltaje" required /></label>
+          </div>
+          <label class="remember-row">
+            <input id="remember" type="checkbox" />
+            <span>Recordar los datos en este móvil</span>
+          </label>
+          <p class="privacy-note">La clave se usa desde este móvil para consultar tus feeds privados. No la envíes por WhatsApp ni la incluyas en capturas. Si marcas “Recordar”, queda guardada en el almacenamiento del navegador de este móvil.</p>
+          <div class="form-actions">
+            <button class="primary-button" type="submit">Conectar y guardar</button>
+            <button id="forget" class="text-button" type="button">Borrar datos guardados</button>
+          </div>
+          <p id="error" class="error-message" role="alert" hidden></p>
+        </form>
+      </details>
+
+      <footer class="app-footer">Lecturas privadas · Actualización cada 15 segundos</footer>
+    </main>
+    <script src="app.js" defer></script>
+  </body>
+</html>
