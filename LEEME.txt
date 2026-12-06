@@ -8,7 +8,7 @@ Esta primera versión solo consulta tres feeds privados de Adafruit IO:
 
 Cada dueño debe introducir su usuario y su AIO Key. La AIO Key no es la contraseña de inicio de sesión de Adafruit; es un secreto que permite acceder a la cuenta. No enviar la clave por mensajes ni capturas.
 
-La app consulta los valores desde el navegador del teléfono y no los manda a un servidor de esta aplicación. Si se marca “Recordar los datos en este móvil”, el usuario y la clave quedan guardados en el almacenamiento local del navegador. En un teléfono compartido, dejar esa opción desmarcada.
+La app consulta los valores desde el navegador del teléfono y no los manda a un servidor de esta aplicación. Si se marca “Recordar solo la clave AIO en este móvil”, la clave y los nombres de los feeds quedan guardados en el almacenamiento local del navegador; el usuario debe escribirse cada vez. En un teléfono compartido, dejar esa opción desmarcada.
 
 IMPORTANTE: esta app todavía no configura el Wi-Fi, el BMS ni instala firmware en el ESP32. El ESP32 sigue usando el YAML existente. Primero hay que publicar la app bajo HTTPS y comprobar la conexión desde el móvil sin compartir ninguna clave con el asistente.
 

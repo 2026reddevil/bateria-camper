@@ -33,7 +33,7 @@ function setError(message) {
 
 function rememberConfig(config) {
   if (config.remember) {
-    localStorage.setItem(STORE_KEY, JSON.stringify(config));
+    localStorage.setItem(STORE_KEY, JSON.stringify({ key: config.key, feeds: config.feeds }));
   } else {
     localStorage.removeItem(STORE_KEY);
   }
@@ -163,9 +163,9 @@ try {
   const saved = localStorage.getItem(STORE_KEY);
   if (saved) {
     const config = JSON.parse(saved);
-    showConfig(config);
-    setStatus("Conectando…", "idle");
-    start(config);
+    // Keep only the AIO key and feed names. Ask for the username on every visit.
+    showConfig({ key: config.key, feeds: config.feeds, remember: Boolean(config.key) });
+    setStatus("Sin configurar", "idle");
   }
 } catch {
   localStorage.removeItem(STORE_KEY);
