@@ -1,13 +1,13 @@
 {
   "name": "Batería Camper",
   "short_name": "Batería",
-  "description": "Consulta sencilla del estado de la batería de tu autocaravana.",
+  "description": "Consulta a distancia el estado de la batería de tu autocaravana.",
   "lang": "es-ES",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#edf3f8",
-  "theme_color": "#102b46",
+  "background_color": "#05080d",
+  "theme_color": "#05080d",
   "icons": [
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ]

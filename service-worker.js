@@ -1,4 +1,4 @@
-const CACHE = "bateria-camper-shell-v2";
+const CACHE = "bateria-camper-shell-v3";
 const FILES = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", (event) => {

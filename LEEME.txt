@@ -1,15 +1,10 @@
-Prototipo inicial de la app móvil Batería Camper
-=================================================
+App Batería Camper
+==================
 
-Esta primera versión solo consulta tres feeds privados de Adafruit IO:
-- amperios
-- porcentaje
-- voltaje
+La aplicación lee un único feed privado de Adafruit IO llamado estado-bateria. Ese feed contiene el paquete JSON enviado por el ESP32 cada 15 segundos.
 
-Cada dueño debe introducir su usuario y su AIO Key. La AIO Key no es la contraseña de inicio de sesión de Adafruit; es un secreto que permite acceder a la cuenta. No enviar la clave por mensajes ni capturas.
+La pantalla muestra porcentaje de carga, tensión, corriente con su signo, capacidad restante y nominal, potencia, ciclos, estados comunicados por la BMS, temperaturas 1 a 3, tensiones de las cuatro celdas y estadísticas de tensión.
 
-La app consulta los valores desde el navegador del teléfono y no los manda a un servidor de esta aplicación. Si se marca “Recordar solo la clave AIO en este móvil”, la clave y los nombres de los feeds quedan guardados en el almacenamiento local del navegador; el usuario debe escribirse cada vez. En un teléfono compartido, dejar esa opción desmarcada.
+Cada usuario introduce su usuario de Adafruit IO y su AIO Key. La clave AIO no es la contraseña de acceso. Si activa “Recordar solo la clave AIO”, la clave y el nombre del feed quedan en el almacenamiento local de ese dispositivo; el usuario debe introducirse en cada visita. No guardar la clave en un teléfono compartido ni incluirla en capturas o en el repositorio.
 
-IMPORTANTE: esta app todavía no configura el Wi-Fi, el BMS ni instala firmware en el ESP32. El ESP32 sigue usando el YAML existente. Primero hay que publicar la app bajo HTTPS y comprobar la conexión desde el móvil sin compartir ninguna clave con el asistente.
-
-Para que Chrome permita instalarla como app, los archivos deben estar servidos desde una página HTTPS. Abrir index.html como archivo local solo permite revisar la maqueta; el acceso a Adafruit y la instalación PWA necesitan un servidor web HTTPS.
+El ESP32 publica en el feed estado-bateria y mantiene los tres feeds antiguos amperios, porcentaje y voltaje. La aplicación no configura el Wi-Fi, el BMS ni el firmware.

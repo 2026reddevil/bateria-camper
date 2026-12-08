@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#102b46" />
-    <meta name="description" content="Consulta sencilla del estado de la batería de tu autocaravana." />
+    <meta name="theme-color" content="#05080d" />
+    <meta name="description" content="Consulta a distancia el estado de la batería de tu autocaravana." />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
@@ -14,48 +14,89 @@
     <main class="shell">
       <header class="topbar">
         <div class="brand-mark" aria-hidden="true">⚡</div>
-        <div>
+        <div class="brand-copy">
           <p class="eyebrow">CONTROL DE BATERÍA</p>
           <h1>Batería Camper</h1>
         </div>
         <span id="connection" class="status-pill status-idle">Sin configurar</span>
       </header>
 
-      <section id="welcome" class="welcome card">
-        <h2>Configura tu batería</h2>
-        <p>Introduce tu usuario y tu clave de Adafruit IO para ver tus propias lecturas.</p>
+      <section class="soc-panel card" aria-label="Carga de la batería">
+        <div class="gauge" id="gauge" style="--soc: 0%">
+          <div class="gauge-inner">
+            <span class="gauge-caption">SOC</span>
+            <div class="soc-value"><strong id="soc">—</strong><span>%</span></div>
+            <span class="gauge-label">Carga restante</span>
+          </div>
+        </div>
+        <p id="soc-time" class="reading-time">Esperando datos</p>
       </section>
 
-      <section class="readings" aria-label="Datos de la batería">
-        <article class="card soc-card">
-          <div class="card-title"><span class="icon">▰</span><h2>Carga de batería</h2></div>
-          <div class="soc-line"><strong id="soc">—</strong><span>%</span></div>
-          <div class="progress-track" role="progressbar" aria-label="Porcentaje de batería" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-            <div id="soc-bar" class="progress-fill"></div>
-          </div>
-          <p id="soc-time" class="reading-time">Esperando datos</p>
+      <section class="summary-grid" aria-label="Resumen de la batería">
+        <article class="card metric-card">
+          <span class="metric-icon">V</span><p>Tensión batería</p>
+          <div class="metric-value"><strong id="voltage">—</strong><span>V</span></div>
+          <small id="voltage-time">Esperando datos</small>
         </article>
+        <article class="card metric-card">
+          <span class="metric-icon">A</span><p>Corriente batería</p>
+          <div class="metric-value"><strong id="current">—</strong><span>A</span></div>
+          <small id="current-time">Esperando datos</small>
+        </article>
+        <article class="card metric-card">
+          <span class="metric-icon">Ah</span><p>Capacidad restante</p>
+          <div class="metric-value"><strong id="capacity-remaining">—</strong><span>Ah</span></div>
+          <small>Total: <span id="capacity-nominal">—</span> Ah</small>
+        </article>
+        <article class="card metric-card">
+          <span class="metric-icon">W</span><p>Potencia batería</p>
+          <div class="metric-value"><strong id="power">—</strong><span>W</span></div>
+          <small>Ciclos: <span id="cycles">—</span></small>
+        </article>
+      </section>
 
-        <article class="card current-card">
-          <div class="card-title"><span class="icon">↕</span><h2>Consumo / carga</h2></div>
-          <div class="number-line"><strong id="current">—</strong><span>A</span></div>
-          <p id="current-mode" class="mode-label">Esperando datos</p>
-          <p id="current-time" class="reading-time">—</p>
-        </article>
+      <section class="card section-card">
+        <div class="section-heading"><span class="section-icon">⏻</span><h2>Estados de la BMS</h2></div>
+        <div class="state-grid">
+          <div class="state-item"><span class="state-dot" id="online-dot"></span><span>Batería conectada</span><strong id="online-state">—</strong></div>
+          <div class="state-item"><span class="state-dot" id="charge-dot"></span><span>Carga habilitada</span><strong id="charge-state">—</strong></div>
+          <div class="state-item"><span class="state-dot" id="discharge-dot"></span><span>Descarga habilitada</span><strong id="discharge-state">—</strong></div>
+          <div class="state-item"><span class="state-dot" id="heating-dot"></span><span>Calefacción interna</span><strong id="heating-state">—</strong></div>
+        </div>
+        <p class="section-note">Los estados de carga y descarga indican que la BMS los permite; la corriente con signo muestra el sentido real.</p>
+      </section>
 
-        <article class="card voltage-card">
-          <div class="card-title"><span class="icon">▱</span><h2>Tensión batería</h2></div>
-          <div class="number-line"><strong id="voltage">—</strong><span>V</span></div>
-          <p id="voltage-time" class="reading-time">Esperando datos</p>
-        </article>
+      <section class="card section-card">
+        <div class="section-heading"><span class="section-icon">°</span><h2>Temperaturas</h2></div>
+        <div class="three-grid">
+          <div class="detail-tile"><span>Sensor 1</span><strong><span id="temperature-1">—</span> <small>°C</small></strong></div>
+          <div class="detail-tile"><span>Sensor 2</span><strong><span id="temperature-2">—</span> <small>°C</small></strong></div>
+          <div class="detail-tile"><span>Sensor 3</span><strong><span id="temperature-3">—</span> <small>°C</small></strong></div>
+        </div>
+      </section>
+
+      <section class="card section-card">
+        <div class="section-heading"><span class="section-icon">▤</span><h2>Tensiones de las celdas</h2></div>
+        <div class="four-grid cell-grid">
+          <div class="detail-tile"><span>Celda 1</span><strong><span id="cell-1">—</span> <small>V</small></strong></div>
+          <div class="detail-tile"><span>Celda 2</span><strong><span id="cell-2">—</span> <small>V</small></strong></div>
+          <div class="detail-tile"><span>Celda 3</span><strong><span id="cell-3">—</span> <small>V</small></strong></div>
+          <div class="detail-tile"><span>Celda 4</span><strong><span id="cell-4">—</span> <small>V</small></strong></div>
+        </div>
+        <div class="four-grid cell-stats">
+          <div><span>Promedio</span><strong><span id="cell-average">—</span> V</strong></div>
+          <div><span>Mínima</span><strong><span id="cell-min">—</span> V</strong></div>
+          <div><span>Máxima</span><strong><span id="cell-max">—</span> V</strong></div>
+          <div><span>Diferencia</span><strong><span id="cell-delta">—</span> V</strong></div>
+        </div>
       </section>
 
       <section class="card footer-card">
-        <p id="updated">Los datos se actualizarán al conectar.</p>
+        <div><p id="updated">Los datos se actualizarán al conectar.</p><small>Lectura de batería cada 15 segundos</small></div>
         <button id="refresh" class="secondary-button" type="button" disabled>Actualizar ahora</button>
       </section>
 
-      <details class="settings card" open>
+      <details class="settings card" id="settings">
         <summary>Configuración de esta app</summary>
         <form id="settings-form" autocomplete="off">
           <label>Usuario de Adafruit IO
@@ -64,25 +105,23 @@
           <label>Clave AIO (no es la contraseña de acceso)
             <input id="aio-key" name="aio-key" type="password" autocomplete="off" placeholder="Pega aquí tu AIO Key" required />
           </label>
-          <div class="feed-grid">
-            <label>Feed de amperios<input id="feed-current" value="amperios" required /></label>
-            <label>Feed de porcentaje<input id="feed-soc" value="porcentaje" required /></label>
-            <label>Feed de voltaje<input id="feed-voltage" value="voltaje" required /></label>
-          </div>
+          <label>Feed de datos
+            <input id="feed-state" name="feed-state" value="estado-bateria" required />
+          </label>
           <label class="remember-row">
             <input id="remember" type="checkbox" />
             <span>Recordar solo la clave AIO en este móvil</span>
           </label>
-          <p class="privacy-note">Si marcas “Recordar”, la clave AIO y los nombres de los feeds quedan guardados en este móvil; el usuario tendrás que escribirlo cada vez. La clave se guarda en el navegador de este dispositivo. No la envíes por WhatsApp ni la incluyas en capturas.</p>
+          <p class="privacy-note">Si marcas “Recordar”, la clave AIO y el feed quedan guardados en este dispositivo; el usuario tendrás que escribirlo cada vez. La clave queda en el almacenamiento local de este navegador. No la envíes por WhatsApp ni la incluyas en capturas.</p>
           <div class="form-actions">
-            <button class="primary-button" type="submit">Conectar y guardar</button>
-            <button id="forget" class="text-button" type="button">Borrar datos guardados</button>
+            <button class="primary-button" type="submit">Conectar</button>
+            <button id="forget" class="text-button" type="button">Borrar clave guardada</button>
           </div>
           <p id="error" class="error-message" role="alert" hidden></p>
         </form>
       </details>
 
-      <footer class="app-footer">Lecturas privadas · Actualización cada 15 segundos</footer>
+      <footer class="app-footer">Batería Vatrer · Lecturas privadas</footer>
     </main>
     <script src="app.js" defer></script>
   </body>
